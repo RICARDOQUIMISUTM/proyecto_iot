@@ -6,7 +6,7 @@
 #include "shared_struct.h"
 
 // ======= CONFIGURACIÓN POR NODO =======
-constexpr uint8_t NODE_ID    = 4;      // Cambiar a 1, 2, 3 o 4 por placa
+constexpr uint8_t NODE_ID    = 1;      // Cambiar a 1, 2, 3 o 4 por placa
 #define HAS_AM2301             false    // true solo en el nodo con el AM2301 false
 const char* ROUTER_SSID      = "Putamale"; // Solo para detectar el canal del gateway
 
@@ -16,8 +16,8 @@ uint8_t GATEWAY_MAC[6] = { 0xD4, 0x05, 0x92, 0x79, 0x4F, 0xB4};
 // ======= PINES Y CALIBRACIÓN =======
 constexpr uint8_t SOIL_PIN   = 34;     // ADC1 (solo entrada)
 constexpr uint8_t AM2301_PIN = 4;      // Pin de datos del AM2301
-constexpr uint16_t DRY_VALUE = 2850;   // Ajustar con tu lectura al aire libre
-constexpr uint16_t WET_VALUE = 1200;   // Ajustar con tu lectura en vaso de agua
+constexpr uint16_t DRY_VALUE = 3220;   // Ajustar con tu lectura al aire libre
+constexpr uint16_t WET_VALUE = 1360;   // Ajustar con tu lectura en vaso de agua
 constexpr uint32_t SEND_INTERVAL_MS = 10000; // Envío cada 10 segundos
 
 #if HAS_AM2301

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor Ambiental IoT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Monitor ambiental</h1>
+      <div class="status"><span id="dot" class="dot off"></span><span id="status">Conectando…</span></div>
+    </header>
+
+    <nav id="nav" aria-label="Páginas">
+      <a href="#general" data-p="general">General</a>
+      <a href="#nodo-1" data-p="nodo-1">Nodo 1</a>
+      <a href="#nodo-2" data-p="nodo-2">Nodo 2</a>
+      <a href="#nodo-3" data-p="nodo-3">Nodo 3</a>
+      <a href="#nodo-4" data-p="nodo-4">Nodo 4</a>
+    </nav>
+
+    <!-- Página general -->
+    <section id="page-general">
+      <h2>Promedios</h2>
+      <div id="summary" class="summary"></div>
+      <h2>Historial de humedad del suelo</h2>
+      <div class="chart-box"><canvas id="soilChart" height="110"></canvas></div>
+    </section>
+
+    <!-- Página de nodo (se reutiliza para cada nodo) -->
+    <section id="page-nodo" hidden>
+      <div id="nodeHero"></div>
+      <h2>Humedad del suelo</h2>
+      <div class="chart-box"><canvas id="nodeSoilChart" height="100"></canvas></div>
+      <div id="envBlock">
+        <h2>Temperatura y humedad del aire</h2>
+        <div class="chart-box"><canvas id="nodeEnvChart" height="100"></canvas></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="app.js"></script>
+</body>
+</html>
